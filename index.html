@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Forever ❤️</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+body{overflow:hidden;background:black;}
+
+/* Slideshow */
+.slideshow{
+  position:relative;
+  width:100%;
+  height:100vh;
+}
+
+/* Dark overlay */
+.slideshow::after{
+  content:"";
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:linear-gradient(to top,rgba(0,0,0,0.7),rgba(0,0,0,0.2));
+  z-index:1;
+}
+
+.slide{
+  position:absolute;
+  width:100%;
+  height:100%;
+  opacity:0;
+  transition:opacity 2s ease-in-out;
+}
+
+.slide img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  filter:brightness(70%) blur(3px);
+  transform:scale(1);
+  transition:transform 8s ease-in-out, filter 2s ease;
+}
+
+.slide.active{
+  opacity:1;
+}
+
+.slide.active img{
+  filter:brightness(85%) blur(0px);
+  transform:scale(1.1);
+}
+
+/* Animated Text */
+.text{
+  position:absolute;
+  bottom:15%;
+  width:100%;
+  text-align:center;
+  color:white;
+  font-size:2rem;
+  font-weight:600;
+  opacity:0;
+  transform:translateY(40px);
+  transition:all 1.5s ease;
+  z-index:2;
+  text-shadow:0 0 25px rgba(255,100,150,0.9);
+}
+
+.slide.active .text{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* Floating Hearts */
+.heart{
+  position:absolute;
+  bottom:-20px;
+  font-size:20px;
+  color:red;
+  animation:floatUp 8s linear infinite;
+}
+
+@keyframes floatUp{
+  0%{transform:translateY(0);opacity:1;}
+  100%{transform:translateY(-100vh);opacity:0;}
+}
+
+/* Sparkle effect */
+.sparkle{
+  position:absolute;
+  width:5px;
+  height:5px;
+  background:white;
+  border-radius:50%;
+  animation:spark 4s linear infinite;
+}
+
+@keyframes spark{
+  0%{opacity:0; transform:translateY(0);}
+  50%{opacity:1;}
+  100%{opacity:0; transform:translateY(-100px);}
+}
+
+/* Ending Section */
+.ending{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:black;
+  color:white;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  opacity:0;
+  transition:opacity 4s ease-in-out;
+  z-index:5;
+}
+
+.ending h1{
+  font-size:3rem;
+  animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+  from{text-shadow:0 0 15px pink;}
+  to{text-shadow:0 0 40px red;}
+}
+
+.ending p{
+  margin-top:20px;
+  font-size:1.5rem;
+}
+
+.ending button{
+  margin-top:25px;
+  padding:12px 25px;
+  font-size:1.2rem;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(45deg,pink,red);
+  color:white;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.ending button:hover{
+  transform:scale(1.1);
+}
+
+/* Fireworks */
+.firework{
+  position:absolute;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:yellow;
+  animation:explode 1s ease-out forwards;
+}
+
+@keyframes explode{
+  to{
+    transform:translate(var(--x),var(--y));
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="slideshow">
+
+  <!-- Slides -->
+  <div class="slide active">
+    <img src="IMG-20260213-WA0012.jpg">
+    <div class="text">Every moment with you feels magical ✨</div>
+  </div>
+
+  <div class="slide">
+    <img src="IMG-20260213-WA0011.jpg">
+    <div class="text">Your smile is my favorite place ❤️</div>
+  </div>
+
+  <div class="slide">
+    <img src="IMG-20260213-WA0010.jpg">
+    <div class="text">With you, life feels like a dream 💞</div>
+  </div>
+
+  <div class="slide">
+    <img src="IMG-20260213-WA0008.jpg">
+    <div class="text">You are my today & all my tomorrows 💍</div>
+  </div>
+
+  <div class="slide">
+    <img src="IMG-20260213-WA0009.jpg">
+    <div class="text">I fall for you more every single day 💖</div>
+  </div>
+
+  <div class="slide">
+    <img src="IMG-20250804-WA0002.jpg">
+    <div class="text">My heart beats only for you 💓</div>
+  </div>
+
+  <div class="slide">
+    <img src="IMG_20251027_135527.jpg">
+    <div class="text">You are my forever 🌹</div>
+  </div>
+
+  <div class="slide">
+    <img src="IMG-20250804-WA0015.jpg">
+    <div class="text">Our love story is my favorite ❤️</div>
+  </div>
+
+  <!-- Ending -->
+  <div class="ending">
+    <h1>Will You Be Mine Forever? 💍</h1>
+    <p>Because I Love You More Than Words Can Say ❤️</p>
+    <button onclick="finalLove()">YES ❤️</button>
+  </div>
+
+</div>
+
+<audio id="bgMusic" autoplay loop>
+  <source src="perfect-instrumental.mp3" type="audio/mp3">
+</audio>
+
+<script>
+let slides=document.querySelectorAll(".slide");
+let ending=document.querySelector(".ending");
+let index=0;
+
+function showSlides(){
+  slides[index].classList.remove("active");
+  index++;
+  if(index < slides.length){
+    slides[index].classList.add("active");
+  }else{
+    setTimeout(()=>{ending.style.opacity="1";},2000);
+    clearInterval(interval);
+  }
+}
+let interval=setInterval(showSlides,6000);
+
+/* Hearts */
+function createHeart(){
+  const heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="❤️";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=(Math.random()*20+10)+"px";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),8000);
+}
+setInterval(createHeart,500);
+
+/* Sparkles */
+function createSparkle(){
+  const s=document.createElement("div");
+  s.className="sparkle";
+  s.style.left=Math.random()*100+"vw";
+  s.style.top=Math.random()*100+"vh";
+  document.body.appendChild(s);
+  setTimeout(()=>s.remove(),4000);
+}
+setInterval(createSparkle,300);
+
+/* Final Love */
+function finalLove(){
+  ending.innerHTML="<h1>I LOVE YOU FOREVER ❤️</h1><p>— Yours Always 💍</p>";
+  createFireworks();
+}
+
+/* Fireworks */
+function createFireworks(){
+  for(let i=0;i<80;i++){
+    const f=document.createElement("div");
+    f.className="firework";
+    f.style.left="50%";
+    f.style.top="50%";
+    f.style.setProperty('--x',(Math.random()*400-200)+'px');
+    f.style.setProperty('--y',(Math.random()*400-200)+'px');
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(),1000);
+  }
+}
+
+/* Mobile autoplay fix */
+document.body.addEventListener("click",function(){
+  document.getElementById("bgMusic").play();
+},{once:true});
+</script>
+
+</body>
+    </html>
+    
